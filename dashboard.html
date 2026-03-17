@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav-brand">🌿 NutriLife</div>
+        <div class="nav-links">
+            <button class="nav-link active" onclick="scrollToSection('overview')">🏠 Overview</button>
+            <button class="nav-link" onclick="scrollToSection('nutrition')">🥗 Nutrition</button>
+            <button class="nav-link" onclick="scrollToSection('diet')">📅 Diet Planner</button>
+            <button class="nav-link" onclick="scrollToSection('scanner')">📷 Food Scanner</button>
+        </div>
+        <div class="nav-user">
+            <div class="user-avatar">S</div>
+            <div class="user-name">👤 Surya</div>
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+    </div>
+
+    <!-- MAIN SECTIONS -->
+    <div class="section-container">
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="section">
+            <h2 class="section-title">🏠 Overview</h2>
+            <div class="overview-card">
+                <p>Fill your personal details for a custom daily diet plan:</p>
+                <div class="input-group">
+                    <label>👤 Gender</label>
+                    <select id="userGender">
+                        <option value="">Select</option>
+                        <option value="male">Male ♂️</option>
+                        <option value="female">Female ♀️</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>⚖️ Weight (kg)</label>
+                    <input type="number" id="userWeight" placeholder="e.g. 70">
+                </div>
+                <div class="input-group">
+                    <label>📏 Height (cm)</label>
+                    <input type="number" id="userHeight" placeholder="e.g. 175">
+                </div>
+                <div class="input-group">
+                    <label>🎂 Age (years)</label>
+                    <input type="number" id="userAge" placeholder="e.g. 25">
+                </div>
+                <div class="input-group">
+                    <label>🏃 Activity Level (1-2 sedentary, 2-3 moderate, 3-4 active)</label>
+                    <input type="number" step="0.1" id="userActivity" placeholder="e.g. 1.5">
+                </div>
+                <button class="login-btn" onclick="generateDiet()">Generate Daily Diet 🍽️</button>
+            </div>
+        </section>
+
+        <!-- NUTRITION -->
+        <section id="nutrition" class="section">
+            <h2 class="section-title">🥗 Nutrition</h2>
+            <p>Click a food to see its details:</p>
+            <div class="food-grid">
+                <div class="food-card" onclick="openModal('avocado')">
+                    <span class="food-emoji">🥑</span>
+                    <div class="food-name">Avocado</div>
+                    <div class="food-cal">160 kcal</div>
+                </div>
+                <div class="food-card" onclick="openModal('apple')">
+                    <span class="food-emoji">🍎</span>
+                    <div class="food-name">Apple</div>
+                    <div class="food-cal">52 kcal</div>
+                </div>
+                <div class="food-card" onclick="openModal('broccoli')">
+                    <span class="food-emoji">🥦</span>
+                    <div class="food-name">Broccoli</div>
+                    <div class="food-cal">34 kcal</div>
+                </div>
+                <div class="food-card" onclick="openModal('blueberry')">
+                    <span class="food-emoji">🫐</span>
+                    <div class="food-name">Blueberries</div>
+                    <div class="food-cal">57 kcal</div>
+                </div>
+                <div class="food-card" onclick="openModal('salmon')">
+                    <span class="food-emoji">🐟</span>
+                    <div class="food-name">Salmon</div>
+                    <div class="food-cal">208 kcal</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIET PLANNER -->
+        <section id="diet" class="section">
+            <h2 class="section-title">📅 Diet Planner</h2>
+            <p>Based on your details, your daily meals are:</p>
+            <div id="dietResult" class="diet-result-card" style="display:none;"></div>
+        </section>
+
+        <!-- FOOD SCANNER -->
+        <section id="scanner" class="section">
+            <h2 class="section-title">📷 Food Scanner</h2>
+            <p>Upload a food image and get nutrition info:</p>
+            <div class="scanner-card">
+                <input type="file" id="foodUpload">
+                <button class="login-btn" onclick="scanFood()">Scan 🍴</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOD MODAL -->
+    <div id="foodModal" class="food-modal-overlay">
+        <div class="food-modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-emoji" id="modalEmoji"></div>
+            <div class="modal-title" id="modalName"></div>
+            <div class="modal-cal" id="modalCal"></div>
+            <div class="modal-nutrients" id="modalNutrients"></div>
+            <div class="modal-benefit" id="modalBenefit"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">🌿 NutriLife</div>
+
+            <div class="footer-info">
+                <!-- Developer 1 -->
+                <div class="dev-card">
+                    <p><strong>Surya</strong></p>
+                    <p>Backend & Diet Planner</p>
+                    <p>Contact: +91 83096226159</p>
+                    <p>Email: <a href="mailto:chetansurya4216@gmail.com">chetansurya4216@gmail.com</a></p>
+                </div>
+
+                <!-- Developer 2 -->
+                <div class="dev-card">
+                    <p><strong>Chandu</strong></p>
+                    <p>Backend & Diet Planner</p>
+                    <p>Contact: +91 1234567890</p>
+                    <p>Email: <a href="mailto:chandu@example.com">chandu@example.com</a></p>
+                </div>
+
+                <!-- Developer 3 -->
+                <div class="dev-card">
+                    <p><strong>Madhusudhan</strong></p>
+                    <p>DESIGN & TEXTURE</p>
+                    <p>Contact: +91 9441021912</p>
+                    <p>Email: <a href="mailto:madhusudhan@example.com">katikamadhu119@gamil.com</a></p>
+                </div>
+
+                <!-- Developer 4 -->
+                <div class="dev-card">
+                    <p><strong>Hari Ganesh</strong></p>
+                    <p>FRONT-END</p>
+                    <p>Contact: +91 8328287911</p>
+                    <p>Email: <a href="mailto:hariganesh@example.com">hariganesh123@gmail.com</a></p>
+                </div>
+
+                <!-- Developer 5 -->
+                <div class="dev-card">
+                    <p><strong>Aravind</strong></p>
+                    <p>DESIGN</p>
+                    <p>Contact: +91 5566778899</p>
+                    <p>Email: <a href="mailto:aravind@example.com">aravind@example.com</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

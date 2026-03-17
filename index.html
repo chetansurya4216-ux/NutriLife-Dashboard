@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife – Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="login-page">
+    <div class="main-container">
+        <!-- LEFT SIDE -->
+        <div class="left-section">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352" class="hero-image">
+            <h1 class="brand">🌿 NutriLife</h1>
+            <h2 class="headline">Eat Smart.<br><span>Live Better.</span></h2>
+            <p class="subtext">
+                Your AI-powered nutrition companion. Track calories,
+                discover superfoods, and build a healthier lifestyle.
+            </p>
+            <div class="features">
+                <span>🥗 Smart Diet Planner</span>
+                <span>📷 AI Food Scanner</span>
+            </div>
+        </div>
+
+        <!-- LOGIN CARD -->
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="login-sub">Sign in to your wellness journey</p>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@example.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+
+            <button class="login-btn" onclick="goToDashboard()">Sign In →</button>
+            <button class="demo-btn" onclick="goToDashboard()">Demo Account</button>
+
+            <p class="signup">
+                Don't have an account? <a href="#">Create one free</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+</body>
+
+</html>
